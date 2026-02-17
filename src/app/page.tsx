@@ -6,7 +6,7 @@ import { categories } from "@/lib/mock-data";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#ececec] pb-12">
+    <div className="min-h-screen pb-12">
       <Header />
       <HeroSection />
 

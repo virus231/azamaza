@@ -2,11 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { headerMenuItems } from "@/lib/mock-data";
 import { BurgerMenu } from "./BurgerMenu";
+import { HeaderSelect } from "./HeaderSelect";
 
 export function Header() {
   return (
     <header className=" bg-[#1086eb] text-white shadow-md">
-      <div className="mx-auto flex w-full max-w-6xl items-center gap-3 px-3 py-4 sm:px-4 lg:px-6">
+      <div className="mx-auto flex w-full max-w-6xl items-center gap-2 px-3 py-3 sm:gap-3 sm:px-4 sm:py-4 lg:px-6">
         <Link
           href="/"
           className="mr-auto transition hover:opacity-90"
@@ -17,6 +18,7 @@ export function Header() {
             alt="Azamaza"
             width={210}
             height={42}
+            className="h-auto w-[140px] sm:w-[170px] lg:w-[210px]"
             priority
           />
         </Link>
@@ -28,23 +30,30 @@ export function Header() {
           Register your business
         </Link>
 
-        <Link
-          href="/mock/menu/currency"
-          className="hidden items-center rounded-full px-3 py-2 text-sm font-semibold text-white/95 transition hover:bg-white/10 lg:inline-flex"
-        >
-          USD
-        </Link>
-
-        <Link
-          href="/mock/menu/language"
-          className="hidden items-center rounded-full px-3 py-2 text-sm font-semibold text-white/95 transition hover:bg-white/10 lg:inline-flex"
-        >
-          ENG
-        </Link>
+        <HeaderSelect
+          ariaLabel="Select currency"
+          defaultValue="usd"
+          variant="currency"
+          options={[
+            { label: "USD", value: "usd" },
+            { label: "EUR", value: "eur" },
+            { label: "GBP", value: "gbp" },
+          ]}
+        />
+        <HeaderSelect
+          ariaLabel="Select language"
+          defaultValue="eng"
+          variant="language"
+          options={[
+            { label: "ENG", value: "eng" },
+            { label: "UKR", value: "ukr" },
+            { label: "DEU", value: "deu" },
+          ]}
+        />
 
         <Link
           href="/mock/menu/become-member"
-          className="rounded-full bg-[#f7d728] px-4 py-2 text-sm font-semibold text-[#1f3f5b] transition hover:brightness-95 sm:px-6"
+          className="shrink-0 whitespace-nowrap rounded-full bg-[#f7d728] px-3 py-2 text-[12px] font-semibold text-[#1f3f5b] transition hover:brightness-95 sm:px-6 sm:text-sm"
         >
           Become a member
         </Link>

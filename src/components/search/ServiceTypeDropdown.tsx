@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useClickOutside } from "@/hooks/useClickOutside";
 import { useDropdownNavigation } from "@/hooks/useDropdownNavigation";
 import type { ServiceTypeOption } from "@/lib/mock-data";
@@ -21,8 +21,17 @@ export function ServiceTypeDropdown({
   error,
   disabled,
 }: ServiceTypeDropdownProps) {
+  const DROPDOWN_OFFSET = 8;
+  const VIEWPORT_PADDING = 16;
+  const DEFAULT_MAX_HEIGHT = 320;
+  const MIN_REQUIRED_SPACE = 180;
+
   const [isOpen, setIsOpen] = useState(false);
+  const [placement, setPlacement] = useState<"top" | "bottom">("bottom");
+  const [dropdownMaxHeight, setDropdownMaxHeight] =
+    useState(DEFAULT_MAX_HEIGHT);
   const containerRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const listboxId = useId();
 
   const selectedOption = options.find((option) => option.value === value);
@@ -42,12 +51,57 @@ export function ServiceTypeDropdown({
 
   useClickOutside([containerRef], () => setIsOpen(false), isOpen);
 
+  const updatePlacement = useCallback(() => {
+    const trigger = triggerRef.current;
+    if (!trigger) {
+      return;
+    }
+
+    const triggerRect = trigger.getBoundingClientRect();
+    const availableBelow =
+      window.innerHeight - triggerRect.bottom - VIEWPORT_PADDING;
+    const availableAbove = triggerRect.top - VIEWPORT_PADDING;
+
+    const shouldOpenTop =
+      availableBelow < MIN_REQUIRED_SPACE && availableAbove > availableBelow;
+
+    const availableSpace = shouldOpenTop ? availableAbove : availableBelow;
+    const nextMaxHeight = Math.max(
+      120,
+      Math.min(DEFAULT_MAX_HEIGHT, availableSpace - DROPDOWN_OFFSET),
+    );
+
+    setPlacement(shouldOpenTop ? "top" : "bottom");
+    setDropdownMaxHeight(nextMaxHeight);
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+
+    updatePlacement();
+
+    const handleViewportChange = () => {
+      updatePlacement();
+    };
+
+    window.addEventListener("resize", handleViewportChange);
+    window.addEventListener("scroll", handleViewportChange, true);
+
+    return () => {
+      window.removeEventListener("resize", handleViewportChange);
+      window.removeEventListener("scroll", handleViewportChange, true);
+    };
+  }, [isOpen, updatePlacement]);
+
   return (
     <div className="relative" ref={containerRef}>
       <label htmlFor="service-type-trigger" className="sr-only">
         Service type
       </label>
       <button
+        ref={triggerRef}
         id="service-type-trigger"
         type="button"
         disabled={disabled}
@@ -74,8 +128,8 @@ export function ServiceTypeDropdown({
         <Image
           src="/Leading-icon-1.svg"
           alt=""
-          width={20}
-          height={20}
+          width={28}
+          height={28}
           aria-hidden="true"
         />
         <span className="min-w-0 flex-1 truncate text-slate-700">
@@ -86,8 +140,8 @@ export function ServiceTypeDropdown({
         <Image
           src="/Trailing-Elements-1.svg"
           alt=""
-          width={20}
-          height={20}
+          width={24}
+          height={24}
           aria-hidden="true"
           className={`${isOpen ? "rotate-180" : ""} transition`}
         />
@@ -98,7 +152,12 @@ export function ServiceTypeDropdown({
           id={listboxId}
           role="listbox"
           aria-label="Service type options"
-          className="absolute top-[calc(100%+8px)] left-0 z-30 max-h-72 w-full overflow-auto rounded-xl border border-[#d4d6dd] bg-[#f0f1f4] py-2 shadow-lg"
+          className={`absolute left-0 z-40 w-full overflow-auto rounded-xl border border-[#d4d6dd] bg-[#f0f1f4] py-2 shadow-lg ${
+            placement === "top"
+              ? "bottom-[calc(100%+8px)]"
+              : "top-[calc(100%+8px)]"
+          }`}
+          style={{ maxHeight: `${dropdownMaxHeight}px` }}
           onKeyDown={handleKeyDown}
         >
           {options.map((option, index) => {
@@ -117,15 +176,14 @@ export function ServiceTypeDropdown({
                 onClick={() => selectOption(option)}
                 onMouseEnter={() => setHighlightedIndex(index)}
               >
-                <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#1086eb]">
-                  <Image
-                    src={option.icon}
-                    alt=""
-                    width={12}
-                    height={12}
-                    aria-hidden="true"
-                  />
-                </span>
+                <Image
+                  src={option.icon}
+                  alt=""
+                  width={22}
+                  height={22}
+                  aria-hidden="true"
+                  className="brightness-0 opacity-65"
+                />
                 <span>{option.label}</span>
               </button>
             );

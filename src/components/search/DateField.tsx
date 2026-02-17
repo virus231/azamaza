@@ -18,7 +18,8 @@ export function DateField({
       <label htmlFor="dateOfService" className="sr-only">
         Date of service
       </label>
-      <div
+      <label
+        htmlFor="dateOfService"
         className={`flex h-[72px] items-center gap-2 rounded-xl border bg-[#f0f1f4] px-4 ${
           error ? "border-red-400" : "border-[#d4d6dd]"
         }`}
@@ -26,8 +27,8 @@ export function DateField({
         <Image
           src="/Leading-icon-2.svg"
           alt=""
-          width={20}
-          height={20}
+          width={28}
+          height={28}
           aria-hidden="true"
         />
         <input
@@ -35,6 +36,12 @@ export function DateField({
           name="dateOfService"
           type="date"
           value={value}
+          onFocus={(event) => {
+            const input = event.currentTarget;
+            if (typeof input.showPicker === "function") {
+              input.showPicker();
+            }
+          }}
           onChange={(event) => onChange(event.target.value)}
           className="w-full bg-transparent text-base text-slate-800 focus:outline-none"
           disabled={disabled}
@@ -44,11 +51,11 @@ export function DateField({
         <Image
           src="/Trailing-Elements.svg"
           alt=""
-          width={18}
-          height={18}
+          width={24}
+          height={24}
           aria-hidden="true"
         />
-      </div>
+      </label>
     </div>
   );
 }

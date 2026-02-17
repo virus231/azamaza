@@ -1,58 +1,84 @@
-# Azamaza Test Task (Next.js App Router)
+# Azamaza Test Task
 
-Responsive landing page implementation with `Header + Hero + Categories + Search form` based on the provided design, using Next.js App Router and TypeScript.
+Responsive landing page built with Next.js App Router and TypeScript.
 
-## Live Links
+## Links
 
-- GitHub repository: _not set in this environment (no git remote configured)_
-- Deployed project (Vercel): [https://azamaza-9lnvz448k-vlad-fronts-projects.vercel.app](https://azamaza-9lnvz448k-vlad-fronts-projects.vercel.app)
+- GitHub repository: _add repository URL after push_
+- Deployed app (Vercel): [https://azamaza-9lnvz448k-vlad-fronts-projects.vercel.app](https://azamaza-9lnvz448k-vlad-fronts-projects.vercel.app)
 
-## Stack
+## Tech Stack
 
 - Next.js 16 (App Router)
 - React 19 + hooks
 - TypeScript
 - Tailwind CSS v4
-- Biome (lint/format)
+- Biome (format/lint)
+
+## Requirement Coverage (TZ)
+
+- Header + hero + search block implemented and adapted to provided design
+- Blue-frame screens are not fully implemented, but required clickable navigation to fake URLs is implemented
+- Categories section is rendered from mock data via `map` and routes to fake URLs
+- Search form is functional (not only markup):
+  - destination field
+  - custom service type dropdown
+  - date field
+  - submit with validation
+  - `POST` request to local API route
+  - loading, success, error states
+  - mock results rendering after success
+- Dropdown behavior:
+  - open/close state
+  - click outside handling
+  - `Esc` close
+  - keyboard navigation (`ArrowUp`, `ArrowDown`, `Enter`, `Escape`)
+  - adaptive dropdown placement (opens up/down based on viewport space)
+- Mobile behavior:
+  - burger menu in header
+  - vertical form layout on small screens
+  - fixed responsive issues for logo/button/header spacing
+- Breakpoints considered: `400px`, `768px`, `1280px+`
 
 ## Architecture
 
-The project is organized by responsibility:
+Project is split by responsibility:
 
-- `src/components/layout` - header and burger menu
-- `src/components/hero` - hero section
-- `src/components/categories` - dynamic categories list
-- `src/components/search` - form fields, dropdown, results, and form orchestration
-- `src/hooks` - reusable hooks (`useClickOutside`, `useDropdownNavigation`)
-- `src/lib` - mock data and validation logic
-- `src/types` - API/form/result contracts
-- `src/app/api/search/route.ts` - local search endpoint
-- `src/app/mock/[...slug]/page.tsx` - fake destination pages for required clickable links
+- `src/app`
+  - `page.tsx` - page composition
+  - `api/search/route.ts` - local API endpoint
+  - `mock/[...slug]/page.tsx` - fake destination routes
+- `src/components/layout`
+  - `Header.tsx`, `HeaderSelect.tsx`, `BurgerMenu.tsx`
+- `src/components/hero`
+  - `HeroSection.tsx`
+- `src/components/categories`
+  - `CategoriesSection.tsx`
+- `src/components/search`
+  - `SearchForm.tsx`
+  - `DestinationField.tsx`
+  - `ServiceTypeDropdown.tsx`
+  - `DateField.tsx`
+  - `SearchResults.tsx`
+- `src/hooks`
+  - `useClickOutside.ts`
+  - `useDropdownNavigation.ts`
+- `src/lib`
+  - `mock-data.ts`
+  - `validation.ts`
+- `src/types`
+  - `search.ts`
 
-## Implemented Requirements
+## Key Implementation Decisions
 
-- Responsive layout for 400px / 768px / 1280px+
-- Burger menu on mobile with outside-click and `Esc` close
-- Dynamic categories rendered from mock data via `map`
-- Clickable categories and menu links leading to fake internal URLs (`/mock/...`)
-- Controlled search form with fields:
-  - Destination (input)
-  - Service type (custom dropdown)
-  - Date of service (`input[type=date]`)
-- Client-side validation
-- `POST` request to local API endpoint (`/api/search`)
-- Loading / success / error states
-- Rendering mock search results after success
-- Keyboard navigation support for dropdown (`ArrowUp/ArrowDown/Enter/Escape`)
-
-## Why these decisions
-
-- Native `input[type="date"]`: no extra dependencies, strong mobile support, predictable behavior.
-- Mock routes (`/mock/...`) for blue-frame screens: task requested clickable navigation only, not full screen implementation.
+- Native `input[type="date"]` is used for stable mobile behavior and no extra dependencies
+- Dropdown is custom and controlled to satisfy task requirements (outside click, keyboard support, dynamic placement)
+- Fake screens requested in TZ are handled through internal placeholder routes (`/mock/...`)
+- Mock data is centralized in `src/lib/mock-data.ts` for categories, menu links, dropdown options, and response seeds
 
 ## API Contract
 
-`POST /api/search`
+### `POST /api/search`
 
 Request body:
 
@@ -64,7 +90,7 @@ Request body:
 }
 ```
 
-Response body:
+Success response:
 
 ```json
 {
@@ -83,18 +109,41 @@ Response body:
 }
 ```
 
-## Run locally
+Error response:
+
+```json
+{
+  "ok": false,
+  "message": "Validation failed. Please check your input fields.",
+  "results": []
+}
+```
+
+## Local Run
+
+Prerequisites:
+
+- Node.js `>= 20.9.0`
+- Bun installed
+
+Install and start:
 
 ```bash
 bun install
 bun dev
 ```
 
-Open `http://localhost:3000`.
+Open [http://localhost:3000](http://localhost:3000)
 
-## Quality checks
+## Validation Commands
 
 ```bash
+bun run format
 bun run lint
 bun run build
 ```
+
+## Notes
+
+- Build requires modern Node runtime (`>= 20.9.0`) because project uses Next.js 16
+- If GitHub remote is not configured yet, add it and push branch/main to publish repository link in this README

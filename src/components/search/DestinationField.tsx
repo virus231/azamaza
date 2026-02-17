@@ -26,8 +26,8 @@ export function DestinationField({
         <Image
           src="/Leading-icon.svg"
           alt=""
-          width={20}
-          height={20}
+          width={28}
+          height={28}
           aria-hidden="true"
         />
         <input
@@ -45,8 +45,8 @@ export function DestinationField({
         <Image
           src="/Trailing-Elements-1.svg"
           alt=""
-          width={18}
-          height={18}
+          width={24}
+          height={24}
           aria-hidden="true"
         />
       </div>
