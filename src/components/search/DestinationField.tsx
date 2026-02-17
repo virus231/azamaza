@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 type DestinationFieldProps = {
   value: string;
   onChange: (value: string) => void;
@@ -12,14 +14,22 @@ export function DestinationField({
   disabled,
 }: DestinationFieldProps) {
   return (
-    <div className="flex flex-col gap-1">
+    <div>
       <label htmlFor="destination" className="sr-only">
         Destination
       </label>
-      <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-3">
-        <span aria-hidden="true" className="text-slate-500">
-          @
-        </span>
+      <div
+        className={`flex h-[72px] items-center gap-2 rounded-xl border bg-[#f0f1f4] px-4 ${
+          error ? "border-red-400" : "border-[#d4d6dd]"
+        }`}
+      >
+        <Image
+          src="/Leading-icon.svg"
+          alt=""
+          width={20}
+          height={20}
+          aria-hidden="true"
+        />
         <input
           id="destination"
           name="destination"
@@ -30,14 +40,16 @@ export function DestinationField({
           className="w-full bg-transparent text-base text-slate-800 placeholder:text-slate-500 focus:outline-none"
           disabled={disabled}
           aria-invalid={Boolean(error)}
-          aria-describedby={error ? "destination-error" : undefined}
+          aria-describedby={error ? "form-error-message" : undefined}
+        />
+        <Image
+          src="/Trailing-Elements-1.svg"
+          alt=""
+          width={18}
+          height={18}
+          aria-hidden="true"
         />
       </div>
-      {error ? (
-        <p id="destination-error" className="text-sm font-medium text-red-600">
-          {error}
-        </p>
-      ) : null}
     </div>
   );
 }

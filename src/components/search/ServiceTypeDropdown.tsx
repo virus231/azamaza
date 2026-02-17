@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useId, useRef, useState } from "react";
 import { useClickOutside } from "@/hooks/useClickOutside";
 import { useDropdownNavigation } from "@/hooks/useDropdownNavigation";
@@ -42,7 +43,7 @@ export function ServiceTypeDropdown({
   useClickOutside([containerRef], () => setIsOpen(false), isOpen);
 
   return (
-    <div className="flex flex-col gap-1" ref={containerRef}>
+    <div className="relative" ref={containerRef}>
       <label htmlFor="service-type-trigger" className="sr-only">
         Service type
       </label>
@@ -55,8 +56,10 @@ export function ServiceTypeDropdown({
         aria-controls={listboxId}
         aria-expanded={isOpen}
         aria-invalid={Boolean(error)}
-        aria-describedby={error ? "service-type-error" : undefined}
-        className="flex w-full items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-3 text-left text-base text-slate-800 transition hover:border-slate-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1086eb] disabled:cursor-not-allowed disabled:opacity-80"
+        aria-describedby={error ? "form-error-message" : undefined}
+        className={`flex h-[72px] w-full items-center gap-2 rounded-xl border bg-[#f0f1f4] px-4 text-left text-base text-slate-800 transition hover:border-slate-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1086eb] disabled:cursor-not-allowed disabled:opacity-80 ${
+          error ? "border-red-400" : "border-[#d4d6dd]"
+        }`}
         onClick={() => setIsOpen((prev) => !prev)}
         onKeyDown={(event) => {
           if (!isOpen && ["ArrowDown", "Enter", " "].includes(event.key)) {
@@ -68,21 +71,26 @@ export function ServiceTypeDropdown({
           handleKeyDown(event);
         }}
       >
-        <span aria-hidden="true" className="text-slate-500">
-          SR
-        </span>
+        <Image
+          src="/Leading-icon-1.svg"
+          alt=""
+          width={20}
+          height={20}
+          aria-hidden="true"
+        />
         <span className="min-w-0 flex-1 truncate text-slate-700">
-          {selectedOption ? (
-            <>
-              {selectedOption.icon} {selectedOption.label}
-            </>
-          ) : (
-            "A service, a meeting, an offer"
-          )}
+          {selectedOption
+            ? selectedOption.label
+            : "A service, a meeting, an offer"}
         </span>
-        <span aria-hidden="true" className="text-slate-500">
-          v
-        </span>
+        <Image
+          src="/Trailing-Elements-1.svg"
+          alt=""
+          width={20}
+          height={20}
+          aria-hidden="true"
+          className={`${isOpen ? "rotate-180" : ""} transition`}
+        />
       </button>
 
       {isOpen ? (
@@ -90,7 +98,7 @@ export function ServiceTypeDropdown({
           id={listboxId}
           role="listbox"
           aria-label="Service type options"
-          className="z-20 max-h-72 overflow-auto rounded-xl border border-slate-200 bg-white py-2 shadow-lg"
+          className="absolute top-[calc(100%+8px)] left-0 z-30 max-h-72 w-full overflow-auto rounded-xl border border-[#d4d6dd] bg-[#f0f1f4] py-2 shadow-lg"
           onKeyDown={handleKeyDown}
         >
           {options.map((option, index) => {
@@ -109,18 +117,20 @@ export function ServiceTypeDropdown({
                 onClick={() => selectOption(option)}
                 onMouseEnter={() => setHighlightedIndex(index)}
               >
-                <span aria-hidden="true">{option.icon}</span>
+                <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[#1086eb]">
+                  <Image
+                    src={option.icon}
+                    alt=""
+                    width={12}
+                    height={12}
+                    aria-hidden="true"
+                  />
+                </span>
                 <span>{option.label}</span>
               </button>
             );
           })}
         </div>
-      ) : null}
-
-      {error ? (
-        <p id="service-type-error" className="text-sm font-medium text-red-600">
-          {error}
-        </p>
       ) : null}
     </div>
   );

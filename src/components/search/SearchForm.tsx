@@ -87,11 +87,8 @@ export function SearchForm() {
         Search form
       </h2>
 
-      <form
-        onSubmit={onSubmit}
-        className="rounded-2xl border-4 border-[#1769ff] bg-[#1769ff] p-2"
-      >
-        <div className="grid gap-2 xl:grid-cols-[1.2fr_1fr_1fr_0.9fr]">
+      <form onSubmit={onSubmit} className="space-y-2">
+        <div className="grid gap-1 rounded-2xl border-4 border-[#f0d728] bg-[#f0d728] p-0.5 xl:grid-cols-[1.2fr_1.2fr_1.2fr_1.1fr]">
           <DestinationField
             value={values.destination}
             onChange={(value) => setValue("destination", value)}
@@ -117,11 +114,21 @@ export function SearchForm() {
           <button
             type="submit"
             disabled={state === "loading"}
-            className="rounded-xl bg-[#f7d728] px-5 py-3 text-lg font-semibold text-[#154066] transition hover:brightness-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-70"
+            className="h-[72px] rounded-xl bg-[#1086eb] px-5 text-lg font-semibold text-white transition hover:bg-[#0f76ce] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-70"
           >
             {state === "loading" ? "Searching..." : "Search"}
           </button>
         </div>
+
+        {Object.keys(errors).length > 0 ? (
+          <p
+            id="form-error-message"
+            className="text-sm font-medium text-red-600"
+            role="alert"
+          >
+            {errors.destination || errors.serviceType || errors.dateOfService}
+          </p>
+        ) : null}
       </form>
 
       {message ? (

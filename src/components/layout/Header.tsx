@@ -1,16 +1,24 @@
+import Image from "next/image";
 import Link from "next/link";
-import { headerMenuItems, topNavigationLinks } from "@/lib/mock-data";
+import { headerMenuItems } from "@/lib/mock-data";
 import { BurgerMenu } from "./BurgerMenu";
 
 export function Header() {
   return (
-    <header className="overflow-visible rounded-b-2xl bg-[#1086eb] text-white shadow-md">
+    <header className=" bg-[#1086eb] text-white shadow-md">
       <div className="mx-auto flex w-full max-w-6xl items-center gap-3 px-3 py-4 sm:px-4 lg:px-6">
         <Link
           href="/"
-          className="mr-auto text-xl font-bold tracking-tight transition hover:opacity-90"
+          className="mr-auto transition hover:opacity-90"
+          aria-label="Azamaza home"
         >
-          * Azamaza.com
+          <Image
+            src="/logo.png"
+            alt="Azamaza"
+            width={210}
+            height={42}
+            priority
+          />
         </Link>
 
         <Link
@@ -50,20 +58,6 @@ export function Header() {
         </Link>
 
         <BurgerMenu items={headerMenuItems} />
-      </div>
-
-      <div className="hidden border-t border-white/20 lg:block">
-        <nav className="mx-auto flex w-full max-w-6xl items-center gap-2 px-6 py-3">
-          {topNavigationLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="rounded-full bg-white/15 px-4 py-2 text-sm font-medium text-white transition hover:bg-white/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
       </div>
     </header>
   );
