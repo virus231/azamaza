@@ -1,36 +1,100 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Azamaza Test Task (Next.js App Router)
 
-## Getting Started
+Responsive landing page implementation with `Header + Hero + Categories + Search form` based on the provided design, using Next.js App Router and TypeScript.
 
-First, run the development server:
+## Live Links
+
+- GitHub repository: _to be added after push_
+- Deployed project (Vercel): _to be added after deploy_
+
+## Stack
+
+- Next.js 16 (App Router)
+- React 19 + hooks
+- TypeScript
+- Tailwind CSS v4
+- Biome (lint/format)
+
+## Architecture
+
+The project is organized by responsibility:
+
+- `src/components/layout` - header and burger menu
+- `src/components/hero` - hero section
+- `src/components/categories` - dynamic categories list
+- `src/components/search` - form fields, dropdown, results, and form orchestration
+- `src/hooks` - reusable hooks (`useClickOutside`, `useDropdownNavigation`)
+- `src/lib` - mock data and validation logic
+- `src/types` - API/form/result contracts
+- `src/app/api/search/route.ts` - local search endpoint
+- `src/app/mock/[...slug]/page.tsx` - fake destination pages for required clickable links
+
+## Implemented Requirements
+
+- Responsive layout for 400px / 768px / 1280px+
+- Burger menu on mobile with outside-click and `Esc` close
+- Dynamic categories rendered from mock data via `map`
+- Clickable categories and menu links leading to fake internal URLs (`/mock/...`)
+- Controlled search form with fields:
+  - Destination (input)
+  - Service type (custom dropdown)
+  - Date of service (`input[type=date]`)
+- Client-side validation
+- `POST` request to local API endpoint (`/api/search`)
+- Loading / success / error states
+- Rendering mock search results after success
+- Keyboard navigation support for dropdown (`ArrowUp/ArrowDown/Enter/Escape`)
+
+## Why these decisions
+
+- Native `input[type="date"]`: no extra dependencies, strong mobile support, predictable behavior.
+- Mock routes (`/mock/...`) for blue-frame screens: task requested clickable navigation only, not full screen implementation.
+
+## API Contract
+
+`POST /api/search`
+
+Request body:
+
+```json
+{
+  "destination": "Antalya",
+  "serviceType": "transfer",
+  "dateOfService": "2026-03-02"
+}
+```
+
+Response body:
+
+```json
+{
+  "ok": true,
+  "message": "Found 1 mock offer.",
+  "results": [
+    {
+      "id": "res-1",
+      "title": "City transfer premium",
+      "category": "transfer",
+      "location": "Antalya",
+      "date": "2026-03-02",
+      "price": "$35"
+    }
+  ]
+}
+```
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
+bun install
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Quality checks
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+bun run lint
+bun run build
+```
