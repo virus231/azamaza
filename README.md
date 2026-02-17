@@ -4,8 +4,8 @@ Responsive landing page implementation with `Header + Hero + Categories + Search
 
 ## Live Links
 
-- GitHub repository: _to be added after push_
-- Deployed project (Vercel): _to be added after deploy_
+- GitHub repository: _not set in this environment (no git remote configured)_
+- Deployed project (Vercel): [https://azamaza-9lnvz448k-vlad-fronts-projects.vercel.app](https://azamaza-9lnvz448k-vlad-fronts-projects.vercel.app)
 
 ## Stack
 
